@@ -1,0 +1,52 @@
+.apple-loader-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+  gap: 16px;
+}
+
+.apple-loader-container.fullscreen {
+  min-height: 70vh;
+  width: 100%;
+}
+
+.apple-spinner {
+  position: relative;
+  width: 36px;
+  height: 36px;
+}
+
+.apple-spinner .bar {
+  position: absolute;
+  width: 3px;
+  height: 9px;
+  background-color: var(--text-secondary);
+  border-radius: 2px;
+  left: 16.5px;
+  top: 4px;
+  transform-origin: center 14px;
+  animation: appleSpin 0.8s linear infinite;
+}
+
+.apple-spinner .bar:nth-child(1) { transform: rotate(0deg); animation-delay: -0.7s; }
+.apple-spinner .bar:nth-child(2) { transform: rotate(45deg); animation-delay: -0.6s; }
+.apple-spinner .bar:nth-child(3) { transform: rotate(90deg); animation-delay: -0.5s; }
+.apple-spinner .bar:nth-child(4) { transform: rotate(135deg); animation-delay: -0.4s; }
+.apple-spinner .bar:nth-child(5) { transform: rotate(180deg); animation-delay: -0.3s; }
+.apple-spinner .bar:nth-child(6) { transform: rotate(225deg); animation-delay: -0.2s; }
+.apple-spinner .bar:nth-child(7) { transform: rotate(270deg); animation-delay: -0.1s; }
+.apple-spinner .bar:nth-child(8) { transform: rotate(315deg); animation-delay: 0s; }
+
+@keyframes appleSpin {
+  0% { opacity: 1; }
+  100% { opacity: 0.15; }
+}
+
+.apple-loader-text {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}

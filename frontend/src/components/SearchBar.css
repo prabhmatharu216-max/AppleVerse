@@ -1,0 +1,498 @@
+/* =========================================
+   APPLE SEARCH OVERLAY
+========================================= */
+
+.apple-search-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+
+  background: rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+
+  padding-top: 44px;
+
+  animation: searchFadeIn 0.2s ease-out;
+}
+
+@keyframes searchFadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+
+/* =========================================
+   SEARCH MODAL
+========================================= */
+
+.apple-search-modal {
+  width: 100%;
+  max-width: 680px;
+
+  margin: 16px;
+
+  background: #ffffff;
+
+  border-radius: 18px;
+
+  overflow: hidden;
+
+  border: 1px solid rgba(0, 0, 0, 0.08);
+
+  box-shadow:
+    0 25px 70px rgba(0, 0, 0, 0.25),
+    0 8px 25px rgba(0, 0, 0, 0.12);
+
+  animation: searchSlideDown 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes searchSlideDown {
+  from {
+    transform: translateY(-14px);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+
+/* =========================================
+   SEARCH INPUT FORM
+========================================= */
+
+.search-input-form {
+  display: flex;
+  align-items: center;
+
+  gap: 12px;
+
+  padding: 15px 20px;
+
+  background: #fafafc;
+
+  border-bottom: 1px solid #e5e5e7;
+}
+
+.search-input-icon {
+  flex-shrink: 0;
+
+  color: #6e6e73;
+}
+
+
+/* =========================================
+   INPUT
+========================================= */
+
+.search-input-field {
+  flex: 1;
+
+  min-width: 0;
+
+  border: none;
+  outline: none;
+
+  background: transparent;
+
+  font-size: 17px;
+  line-height: 1.4;
+
+  color: #1d1d1f;
+
+  font-family: inherit;
+}
+
+.search-input-field::placeholder {
+  color: #86868b;
+}
+
+
+/* =========================================
+   CLEAR BUTTON
+========================================= */
+
+.search-clear-btn {
+  width: 28px;
+  height: 28px;
+
+  padding: 0;
+
+  border: none;
+  border-radius: 50%;
+
+  background: transparent;
+
+  color: #6e6e73;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+}
+
+.search-clear-btn:hover {
+  background: #e8e8ed;
+  color: #1d1d1f;
+}
+
+
+/* =========================================
+   CANCEL BUTTON
+========================================= */
+
+.search-close-btn {
+  flex-shrink: 0;
+
+  border: none;
+  background: transparent;
+
+  color: #0071e3;
+
+  font-size: 15px;
+  font-weight: 500;
+
+  padding: 6px 4px;
+
+  cursor: pointer;
+
+  transition: opacity 0.2s ease;
+}
+
+.search-close-btn:hover {
+  opacity: 0.7;
+}
+
+
+/* =========================================
+   RESULTS AREA
+========================================= */
+
+.search-results-wrapper {
+  max-height: 480px;
+
+  overflow-y: auto;
+
+  padding: 20px;
+}
+
+.search-results-wrapper::-webkit-scrollbar {
+  width: 6px;
+}
+
+.search-results-wrapper::-webkit-scrollbar-thumb {
+  background: #d2d2d7;
+  border-radius: 10px;
+}
+
+
+/* =========================================
+   SECTION LABEL
+========================================= */
+
+.search-section-label {
+  display: flex;
+  align-items: center;
+
+  font-size: 12px;
+  font-weight: 600;
+
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+
+  color: #86868b;
+
+  margin: 0 0 12px;
+}
+
+
+/* =========================================
+   SEARCH RESULTS
+========================================= */
+
+.search-suggestions-list {
+  display: flex;
+  flex-direction: column;
+
+  gap: 4px;
+}
+
+.search-result-item {
+  display: flex;
+  align-items: center;
+
+  gap: 14px;
+
+  padding: 10px 12px;
+
+  border-radius: 12px;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+.search-result-item:hover {
+  background: #f5f5f7;
+
+  transform: translateX(2px);
+}
+
+
+/* =========================================
+   RESULT IMAGE
+========================================= */
+
+.search-result-thumb {
+  width: 52px;
+  height: 52px;
+
+  object-fit: contain;
+
+  flex-shrink: 0;
+
+  border-radius: 10px;
+
+  background: #f5f5f7;
+}
+
+
+/* =========================================
+   RESULT INFO
+========================================= */
+
+.search-result-info {
+  flex: 1;
+
+  min-width: 0;
+}
+
+.search-result-name {
+  margin: 0;
+
+  font-size: 15px;
+  font-weight: 600;
+
+  color: #1d1d1f;
+
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.search-result-sub {
+  margin: 4px 0 0;
+
+  font-size: 13px;
+
+  color: #6e6e73;
+}
+
+
+/* =========================================
+   ARROW
+========================================= */
+
+.search-arrow-icon {
+  flex-shrink: 0;
+
+  color: #86868b;
+
+  transition: transform 0.2s ease;
+}
+
+.search-result-item:hover .search-arrow-icon {
+  transform: translateX(3px);
+
+  color: #0071e3;
+}
+
+
+/* =========================================
+   SEE ALL RESULTS
+========================================= */
+
+.search-view-all-btn {
+  width: 100%;
+
+  margin-top: 10px;
+
+  padding: 12px;
+
+  border: none;
+
+  border-radius: 10px;
+
+  background: #f5f5f7;
+
+  color: #0071e3;
+
+  font-size: 14px;
+  font-weight: 500;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+.search-view-all-btn:hover {
+  background: #e8e8ed;
+
+  transform: translateY(-1px);
+}
+
+
+/* =========================================
+   QUICK SEARCHES
+========================================= */
+
+.search-quick-links {
+  width: 100%;
+}
+
+.quick-tags-grid {
+  display: flex;
+
+  flex-wrap: wrap;
+
+  gap: 8px;
+}
+
+
+/* =========================================
+   QUICK SEARCH PILL
+========================================= */
+
+.quick-search-pill {
+  border: 1px solid #d2d2d7;
+
+  background: #ffffff;
+
+  color: #1d1d1f;
+
+  padding: 9px 14px;
+
+  border-radius: 999px;
+
+  font-size: 14px;
+  font-weight: 500;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.quick-search-pill:hover {
+  background: #f5f5f7;
+
+  border-color: #b8b8bd;
+
+  transform: translateY(-1px);
+}
+
+
+/* =========================================
+   LOADING
+========================================= */
+
+.search-loading-state {
+  text-align: center;
+
+  padding: 36px 20px;
+
+  color: #6e6e73;
+
+  font-size: 14px;
+}
+
+
+/* =========================================
+   NO RESULTS
+========================================= */
+
+.search-no-results {
+  text-align: center;
+
+  padding: 36px 20px;
+
+  color: #1d1d1f;
+
+  font-size: 15px;
+}
+
+.search-no-results p {
+  margin: 0;
+}
+
+.search-no-results .subtext {
+  margin-top: 8px;
+
+  color: #86868b;
+
+  font-size: 13px;
+}
+
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+  .apple-search-overlay {
+    padding-top: 20px;
+  }
+
+  .apple-search-modal {
+    margin: 10px;
+
+    border-radius: 16px;
+  }
+
+  .search-input-form {
+    padding: 13px 14px;
+
+    gap: 8px;
+  }
+
+  .search-input-field {
+    font-size: 16px;
+  }
+
+  .search-results-wrapper {
+    padding: 14px;
+  }
+
+  .quick-tags-grid {
+    gap: 7px;
+  }
+
+  .quick-search-pill {
+    font-size: 13px;
+
+    padding: 8px 12px;
+  }
+}

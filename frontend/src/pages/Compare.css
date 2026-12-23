@@ -1,0 +1,429 @@
+
+/* ==============================
+   APPLEVERSE PRODUCT COMPARISON
+================================ */
+
+.compare-page {
+  background: #ffffff;
+  color: #1d1d1f;
+  min-height: 80vh;
+  padding: 48px 24px 70px;
+}
+
+.compare-page * {
+  box-sizing: border-box;
+}
+
+.compare-page .compare-container {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+/* Page heading */
+
+.compare-page .compare-heading {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.compare-page .compare-eyebrow {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  color: #86868b;
+  margin-bottom: 12px;
+}
+
+.compare-page .compare-heading h1 {
+  font-size: clamp(32px, 4vw, 48px);
+  font-weight: 700;
+  letter-spacing: -1.8px;
+  line-height: 1.15;
+  margin: 0 0 12px;
+  color: #1d1d1f;
+}
+
+.compare-page .compare-heading p {
+  color: #86868b;
+  font-size: 15px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* Top actions */
+
+.compare-page .compare-top-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.compare-page .compare-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #0071e3;
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.compare-page .compare-back-link:hover {
+  text-decoration: underline;
+}
+
+.compare-page .compare-clear-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: #fff1f0;
+  color: #d92d20;
+  border: none;
+  border-radius: 20px;
+  padding: 10px 16px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.compare-page .compare-clear-button:hover {
+  background: #ffe1de;
+}
+
+.compare-page .compare-count {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #25834b;
+  font-size: 13px;
+  font-weight: 500;
+  margin-bottom: 16px;
+}
+
+/* Comparison table */
+
+.compare-page .compare-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid #e5e5e7;
+  border-radius: 18px;
+  background: #ffffff;
+  -webkit-overflow-scrolling: touch;
+}
+
+.compare-page .compare-table {
+  width: 100%;
+  min-width: calc(170px + var(--compare-columns, 2) * 200px);
+  table-layout: fixed;
+  border-collapse: separate;
+  border-spacing: 0;
+  margin: 0;
+}
+
+/* Balanced column widths */
+
+.compare-page .compare-table .compare-label-cell,
+.compare-page .compare-table tbody th {
+  width: 170px;
+  min-width: 170px;
+  max-width: 170px;
+  text-align: left;
+}
+
+.compare-page .compare-table thead th {
+  background: #f5f5f7;
+  vertical-align: middle;
+  padding: 20px 16px;
+  border-bottom: 1px solid #e5e5e7;
+}
+
+.compare-page .compare-table .compare-label-cell {
+  color: #6e6e73;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* Product header */
+
+.compare-page .compare-product-cell {
+  position: relative;
+  text-align: center;
+}
+
+.compare-page .compare-product-image {
+  width: 100%;
+  height: 150px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 8px auto 15px;
+  color: #86868b;
+}
+
+.compare-page .compare-product-image img {
+  width: 100%;
+  max-width: 200px;
+  height: 150px;
+  object-fit: contain;
+  border-radius: 10px;
+}
+
+.compare-page .compare-product-cell h3 {
+  font-size: 17px;
+  font-weight: 600;
+  color: #1d1d1f;
+  margin: 8px 0 10px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.compare-page .compare-view-link {
+  display: inline-block;
+  color: #ffffff;
+  background: #0071e3;
+  padding: 8px 17px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background 0.2s;
+}
+
+.compare-page .compare-view-link:hover {
+  background: #0062c4;
+}
+
+/* Remove product */
+
+.compare-page .compare-remove-button {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 27px;
+  height: 27px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #e5e5e7;
+  background: white;
+  color: #86868b;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.compare-page .compare-remove-button:hover {
+  color: #d92d20;
+  background: #fff1f0;
+  border-color: #ffd5d2;
+}
+
+/* Add product card */
+
+.compare-page .compare-add-cell {
+  text-align: center;
+}
+
+.compare-page .compare-add-link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 190px;
+  width: 100%;
+  padding: 20px 10px;
+  border: 1.5px dashed #c7c7cc;
+  border-radius: 16px;
+  background: #ffffff;
+  color: #0071e3;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: 0.2s;
+}
+
+.compare-page .compare-add-link span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 45px;
+  height: 45px;
+  background: #edf5ff;
+  color: #0071e3;
+  border-radius: 50%;
+  font-size: 28px;
+  font-weight: 400;
+}
+
+.compare-page .compare-add-link:hover {
+  background: #f0f7ff;
+  border-color: #0071e3;
+}
+
+/* Specification rows */
+
+.compare-page .compare-table tbody th,
+.compare-page .compare-table tbody td {
+  padding: 16px 14px;
+  border-bottom: 1px solid #eeeeef;
+  font-size: 13px;
+  line-height: 1.6;
+  vertical-align: middle;
+  overflow-wrap: anywhere;
+}
+
+.compare-page .compare-table tbody th {
+  background: #f5f5f7;
+  font-weight: 600;
+  color: #1d1d1f;
+  text-transform: capitalize;
+}
+
+.compare-page .compare-table tbody td {
+  color: #515154;
+  text-align: center;
+  background: #ffffff;
+  border-left: 1px solid #eeeeef;
+}
+
+.compare-page .compare-table tbody tr:nth-child(even) td {
+  background: #fafafa;
+}
+
+.compare-page .compare-table tbody tr:hover td {
+  background: #f0f7ff;
+}
+
+/* Highlight price row */
+
+.compare-page .compare-table tbody tr:nth-child(2) td {
+  color: #0071e3;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.compare-page .compare-table tbody tr:last-child th,
+.compare-page .compare-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.compare-page .compare-table .compare-placeholder {
+  color: #b5b5ba;
+  font-weight: 400;
+}
+
+/* Bottom note */
+
+.compare-page .compare-bottom-note {
+  text-align: center;
+  color: #86868b;
+  font-size: 12px;
+  margin-top: 22px;
+}
+
+/* Empty comparison */
+
+.compare-page .compare-empty {
+  max-width: 600px;
+  margin: 45px auto;
+  padding: 50px 25px;
+  text-align: center;
+  background: #f5f5f7;
+  border-radius: 24px;
+}
+
+.compare-page .compare-empty-icon {
+  width: 80px;
+  height: 80px;
+  margin: 0 auto 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 24px;
+  background: #e5efff;
+  color: #0071e3;
+}
+
+.compare-page .compare-empty h2 {
+  font-size: 25px;
+  margin: 0 0 12px;
+}
+
+.compare-page .compare-empty p {
+  color: #86868b;
+  font-size: 14px;
+  line-height: 1.7;
+  margin-bottom: 25px;
+}
+
+.compare-page .compare-empty .btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #0071e3;
+  color: white;
+  padding: 12px 22px;
+  border-radius: 25px;
+  text-decoration: none;
+}
+
+/* Mobile responsive */
+
+@media (max-width: 768px) {
+  .compare-page {
+    padding: 30px 15px 50px;
+  }
+
+  .compare-page .compare-heading {
+    margin-bottom: 25px;
+  }
+
+  .compare-page .compare-heading p {
+    font-size: 13px;
+  }
+
+  .compare-page .compare-table {
+    min-width: calc(
+      125px + var(--compare-columns, 2) * 170px
+    );
+  }
+
+  .compare-page .compare-table .compare-label-cell,
+  .compare-page .compare-table tbody th {
+    width: 125px;
+    min-width: 125px;
+    max-width: 125px;
+    position: sticky;
+    left: 0;
+    z-index: 2;
+  }
+
+  .compare-page .compare-table thead th {
+    padding: 15px 10px;
+  }
+
+  .compare-page .compare-product-image,
+  .compare-page .compare-product-image img {
+    height: 115px;
+  }
+
+  .compare-page .compare-product-cell h3 {
+    font-size: 14px;
+  }
+
+  .compare-page .compare-table tbody th,
+  .compare-page .compare-table tbody td {
+    padding: 12px 10px;
+    font-size: 12px;
+  }
+
+  .compare-page .compare-add-link {
+    min-height: 155px;
+  }
+}

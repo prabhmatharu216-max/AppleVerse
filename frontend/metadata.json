@@ -1,0 +1,7 @@
+{
+  "name": "AppleVerse",
+  "description": "Premium Apple product e-commerce software featuring an authentic Apple aesthetic, dynamic product catalog, custom configurations, cart, user authentication, checkout, and admin management.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
+

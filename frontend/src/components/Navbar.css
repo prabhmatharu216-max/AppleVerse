@@ -1,0 +1,559 @@
+.apple-navbar {
+  position: sticky;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 900;
+
+  background-color: rgba(0, 0, 0, 0.92);
+
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+
+  color: #f5f5f7;
+
+  height: 52px;
+
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.apple-navbar.scrolled {
+  background-color: rgba(0, 0, 0, 0.98);
+
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+}
+
+/* =========================
+   NAVBAR CONTAINER
+========================= */
+
+.navbar-container {
+  max-width: 1140px;
+
+  margin: 0 auto;
+
+  height: 100%;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  padding: 0 24px;
+}
+
+/* =========================
+   APPLEVERSE LOGO
+========================= */
+
+.navbar-logo {
+  display: flex;
+
+  align-items: center;
+
+  gap: 8px;
+
+  color: #f5f5f7;
+
+  text-decoration: none;
+
+  transition: opacity 0.2s ease;
+}
+
+.navbar-logo:hover {
+  opacity: 0.85;
+}
+
+/*
+  Real Apple logo image
+*/
+.apple-logo-icon {
+  width: 18px;
+
+  height: 18px;
+
+  object-fit: contain;
+
+  display: block;
+
+  /*
+    Uploaded logo black hai,
+    navbar dark hai, isliye white kar raha hai.
+  */
+  filter: invert(1);
+}
+
+.navbar-brand-name {
+  font-size: 1.05rem;
+
+  font-weight: 600;
+
+  letter-spacing: -0.02em;
+
+  color: #f5f5f7;
+}
+
+/* =========================
+   DESKTOP NAVIGATION
+========================= */
+
+.navbar-desktop-nav {
+  display: flex;
+
+  align-items: center;
+
+  gap: 32px;
+}
+
+.navbar-nav-item {
+  font-size: 0.8rem;
+
+  font-weight: 400;
+
+  color: #d1d1d6;
+
+  opacity: 0.85;
+
+  letter-spacing: -0.01em;
+
+  text-decoration: none;
+
+  transition:
+    opacity 0.2s ease,
+    color 0.2s ease;
+}
+
+.navbar-nav-item:hover {
+  opacity: 1;
+
+  color: #ffffff;
+}
+
+.navbar-nav-item.active {
+  opacity: 1;
+
+  color: #ffffff;
+
+  font-weight: 500;
+}
+
+/* =========================
+   NAVBAR ACTIONS
+========================= */
+
+.navbar-actions {
+  display: flex;
+
+  align-items: center;
+
+  gap: 18px;
+}
+
+.navbar-action-btn {
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  color: #f5f5f7;
+
+  opacity: 0.85;
+
+  padding: 6px;
+
+  border-radius: var(--radius-full);
+
+  position: relative;
+
+  background: transparent;
+
+  border: none;
+
+  cursor: pointer;
+
+  transition:
+    opacity 0.2s ease,
+    color 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.navbar-action-btn:hover {
+  opacity: 1;
+
+  color: #ffffff;
+
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* =========================
+   CART BADGE
+========================= */
+
+.cart-badge {
+  position: absolute;
+
+  top: -2px;
+
+  right: -4px;
+
+  background-color: var(--accent-blue);
+
+  color: #ffffff;
+
+  font-size: 0.65rem;
+
+  font-weight: 700;
+
+  min-width: 16px;
+
+  height: 16px;
+
+  border-radius: 999px;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  padding: 0 4px;
+}
+
+/* =========================
+   LOGIN BUTTON
+========================= */
+
+.navbar-login-link {
+  font-size: 0.8rem;
+
+  font-weight: 500;
+
+  color: #000000;
+
+  background-color: #ffffff;
+
+  padding: 5px 14px;
+
+  border-radius: var(--radius-full);
+
+  text-decoration: none;
+
+  transition:
+    background-color 0.2s ease,
+    transform 0.15s ease;
+}
+
+.navbar-login-link:hover {
+  background-color: #f5f5f7;
+
+  transform: translateY(-1px);
+}
+
+/* =========================
+   USER MENU
+========================= */
+
+.navbar-user-wrapper {
+  position: relative;
+}
+
+.user-dropdown-menu {
+  position: absolute;
+
+  top: calc(100% + 12px);
+
+  right: 0;
+
+  width: 240px;
+
+  background-color: #ffffff;
+
+  border-radius: var(--radius-lg);
+
+  box-shadow: var(--shadow-lg);
+
+  border: 1px solid var(--border-subtle);
+
+  padding: 8px 0;
+
+  z-index: 1000;
+
+  animation: menuPop 0.2s ease-out;
+}
+
+@keyframes menuPop {
+  from {
+    opacity: 0;
+
+    transform: translateY(-8px) scale(0.96);
+  }
+
+  to {
+    opacity: 1;
+
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* =========================
+   USER DROPDOWN HEADER
+========================= */
+
+.user-dropdown-header {
+  padding: 12px 16px;
+}
+
+.user-dropdown-header .user-name {
+  font-size: 0.9rem;
+
+  font-weight: 600;
+
+  color: var(--text-primary);
+
+  margin: 0;
+}
+
+.user-dropdown-header .user-email {
+  font-size: 0.75rem;
+
+  color: var(--text-secondary);
+
+  word-break: break-all;
+
+  margin: 4px 0 0;
+}
+
+/* =========================
+   ADMIN CHIP
+========================= */
+
+.admin-chip {
+  display: inline-block;
+
+  font-size: 0.65rem;
+
+  font-weight: 700;
+
+  text-transform: uppercase;
+
+  color: var(--accent-blue);
+
+  background-color: #e5f1fc;
+
+  padding: 2px 6px;
+
+  border-radius: var(--radius-xs);
+
+  margin-top: 4px;
+}
+
+/* =========================
+   DROPDOWN DIVIDER
+========================= */
+
+.user-dropdown-divider {
+  height: 1px;
+
+  background-color: var(--border-subtle);
+
+  margin: 6px 0;
+}
+
+/* =========================
+   DROPDOWN ITEM
+========================= */
+
+.user-dropdown-item {
+  display: flex;
+
+  align-items: center;
+
+  gap: 10px;
+
+  padding: 10px 16px;
+
+  font-size: 0.85rem;
+
+  color: var(--text-primary);
+
+  width: 100%;
+
+  text-align: left;
+
+  text-decoration: none;
+
+  background: transparent;
+
+  border: none;
+
+  cursor: pointer;
+
+  transition: background-color 0.15s ease;
+}
+
+.user-dropdown-item:hover {
+  background-color: var(--bg-secondary);
+}
+
+.user-dropdown-item.admin-item {
+  color: var(--accent-blue);
+
+  font-weight: 500;
+}
+
+.user-dropdown-item.logout-item {
+  color: var(--accent-red);
+}
+
+/* =========================
+   MOBILE MENU BUTTON
+========================= */
+
+.mobile-menu-toggle {
+  display: none;
+}
+
+/* =========================
+   MOBILE DRAWER
+========================= */
+
+.navbar-mobile-drawer {
+  background-color: rgba(255, 255, 255, 0.98);
+
+  backdrop-filter: blur(25px);
+
+  -webkit-backdrop-filter: blur(25px);
+
+  position: absolute;
+
+  top: 56px;
+
+  left: 0;
+
+  right: 0;
+
+  min-height: calc(100vh - 56px);
+
+  padding: 24px;
+
+  border-top: 1px solid var(--border-subtle);
+
+  animation: fadeIn 0.25s ease-out;
+}
+
+.mobile-drawer-content {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 16px;
+}
+
+/* =========================
+   MOBILE NAV ITEMS
+========================= */
+
+.mobile-nav-item {
+  font-size: 1.25rem;
+
+  font-weight: 600;
+
+  color: var(--text-primary);
+
+  padding: 8px 0;
+
+  border-bottom: 1px solid var(--border-subtle);
+
+  text-decoration: none;
+}
+
+.mobile-nav-item.active {
+  color: var(--accent-blue);
+}
+
+/* =========================
+   MOBILE DIVIDER
+========================= */
+
+.mobile-drawer-divider {
+  height: 1px;
+
+  background-color: var(--border-light);
+
+  margin: 12px 0;
+}
+
+/* =========================
+   MOBILE LOGOUT
+========================= */
+
+.mobile-nav-logout-btn {
+  font-size: 1.25rem;
+
+  font-weight: 600;
+
+  color: var(--accent-red);
+
+  padding: 8px 0;
+
+  border: none;
+
+  border-bottom: 1px solid var(--border-subtle);
+
+  background: transparent;
+
+  text-align: left;
+
+  cursor: pointer;
+}
+
+/* =========================
+   MOBILE RESPONSIVE
+========================= */
+
+@media (max-width: 820px) {
+  .navbar-desktop-nav {
+    display: none;
+  }
+
+  .mobile-menu-toggle {
+    display: flex;
+  }
+}
+
+
+/* Product comparison navigation */
+
+.compare-nav-btn {
+  position: relative;
+}
+
+.compare-nav-btn.active {
+  color: var(--accent-blue);
+  background: var(--accent-blue-light);
+}
+
+.compare-nav-badge {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  min-width: 17px;
+  height: 17px;
+  padding: 0 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50px;
+  background: var(--accent-blue);
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 700;
+  border: 2px solid #ffffff;
+}

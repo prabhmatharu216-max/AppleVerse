@@ -1,0 +1,654 @@
+/* =========================================================
+   APPLEVERSE PRODUCT CARD
+========================================================= */
+
+.apple-product-card {
+  position: relative;
+
+  min-width: 0;
+  width: 100%;
+
+  overflow: hidden;
+
+  background: #ffffff;
+
+  border: 1px solid #e5e5e7;
+  border-radius: 18px;
+
+  box-shadow:
+    0 4px 18px rgba(0, 0, 0, 0.035);
+
+  transition:
+    transform 0.28s ease,
+    box-shadow 0.28s ease,
+    border-color 0.28s ease;
+}
+
+.apple-product-card:hover {
+  transform: translateY(-4px);
+
+  border-color: #d2d2d7;
+
+  box-shadow:
+    0 14px 35px rgba(0, 0, 0, 0.09);
+}
+
+
+/* =========================================================
+   IMAGE AREA
+========================================================= */
+
+.card-media-wrapper {
+  position: relative;
+
+  width: 100%;
+
+  height: 250px;
+
+  background:
+    radial-gradient(
+      circle at center,
+      #ffffff 0%,
+      #f7f7f8 75%,
+      #f2f2f4 100%
+    );
+
+  overflow: hidden;
+}
+
+
+/* Image link */
+
+.card-image-link {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  text-decoration: none;
+}
+
+
+/* Fixed image frame */
+
+.card-image-frame {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  height: 100%;
+
+  padding: 20px;
+}
+
+
+/* Actual image */
+
+.card-image {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  max-width: 220px;
+  max-height: 210px;
+
+  object-fit: contain;
+  object-position: center;
+
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+
+/* =========================================================
+   PRODUCT-SPECIFIC IMAGE SCALING
+   Different PNGs have different visual proportions.
+========================================================= */
+
+
+/* iPhone Pro / Pro Max have two phones in the image,
+   so keep them slightly smaller */
+
+.card-image-iphone-17-pro {
+  transform: scale(0.88);
+}
+
+.card-image-iphone-17-pro-max {
+  transform: scale(0.88);
+}
+
+
+/* Single-phone images need slightly more scale */
+
+.card-image-iphone-17 {
+  transform: scale(0.70);
+}
+
+.card-image-iphone-air {
+  transform: scale(0.70);
+}
+
+
+/* Mac */
+
+.card-image-macbook-air-m3 {
+  transform: scale(0.92);
+}
+
+.card-image-macbook-pro-16 {
+  transform: scale(0.92);
+}
+
+.card-image-imac-24 {
+  transform: scale(1.15);
+}
+
+
+/* iPad */
+
+.card-image-ipad-pro-m4 {
+  transform: scale(0.92);
+}
+
+.card-image-ipad-air-m2 {
+  transform: scale(0.94);
+}
+
+
+/* Watch */
+
+.card-image-apple-watch-ultra-2 {
+  transform: scale(0.9);
+}
+
+.card-image-apple-watch-series-10 {
+  transform: scale(0.9);
+}
+
+
+/* AirPods */
+
+.card-image-airpods-pro-2 {
+  transform: scale(0.95);
+}
+
+.card-image-airpods-max {
+  transform: scale(0.92);
+}
+
+
+/* Charger / Pencil */
+
+.card-image-magsafe-duo-charger {
+  transform: scale(0.92);
+}
+
+.card-image-apple-pencil-pro {
+  transform: scale(0.9);
+}
+
+
+/* Hover */
+
+.apple-product-card:hover .card-image-iphone-17-pro,
+.apple-product-card:hover .card-image-iphone-17-pro-max {
+  transform: scale(0.92);
+}
+
+.apple-product-card:hover .card-image-iphone-17,
+.apple-product-card:hover .card-image-iphone-air {
+  transform: scale(0.79);
+}
+
+.apple-product-card:hover .card-image-macbook-air-m3,
+.apple-product-card:hover .card-image-macbook-pro-16 {
+  transform: scale(0.96);
+}
+
+.apple-product-card:hover .card-image-ipad-pro-m4,
+.apple-product-card:hover .card-image-ipad-air-m2 {
+  transform: scale(0.96);
+}
+
+
+/* =========================================================
+   BADGE
+========================================================= */
+
+.card-badge {
+  position: absolute;
+
+  top: 14px;
+  left: 14px;
+
+  z-index: 5;
+
+  padding: 5px 9px;
+
+  border-radius: 999px;
+
+  font-size: 11px;
+  font-weight: 600;
+
+  line-height: 1;
+
+  backdrop-filter: blur(10px);
+}
+
+.badge-new {
+  background: #1d1d1f;
+  color: #ffffff;
+}
+
+.badge-ai {
+  background: #ffffff;
+  color: #1d1d1f;
+
+  border: 1px solid #e5e5e7;
+}
+
+.badge-default {
+  background: #ffffff;
+  color: #1d1d1f;
+
+  border: 1px solid #e5e5e7;
+}
+
+
+/* =========================================================
+   QUICK ADD BUTTON
+========================================================= */
+
+.card-quick-add-btn {
+  position: absolute;
+
+  left: 50%;
+  bottom: 14px;
+
+  z-index: 10;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 7px;
+
+  min-width: 112px;
+
+  padding: 9px 14px;
+
+  border: none;
+  border-radius: 999px;
+
+  background: rgba(29, 29, 31, 0.94);
+  color: #ffffff;
+
+  font-size: 12px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  opacity: 0;
+  transform: translate(-50%, 8px);
+
+  transition:
+    opacity 0.22s ease,
+    transform 0.22s ease,
+    background 0.22s ease;
+}
+
+.apple-product-card:hover .card-quick-add-btn {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.card-quick-add-btn:hover {
+  background: #000000;
+}
+
+.card-quick-add-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.card-quick-add-btn.added {
+  background: #1d1d1f;
+}
+
+
+/* =========================================================
+   CARD BODY
+========================================================= */
+
+.card-body {
+  display: flex;
+  flex-direction: column;
+
+  min-height: 235px;
+
+  padding: 16px 18px 18px;
+}
+
+
+
+.color-dot {
+  width: 14px;
+  height: 14px;
+
+  padding: 0;
+
+  border: 1px solid rgba(0, 0, 0, 0.16);
+  border-radius: 50%;
+
+  cursor: pointer;
+
+  transition:
+    transform 0.18s ease,
+    box-shadow 0.18s ease;
+}
+
+.color-dot:hover {
+  transform: scale(1.15);
+}
+
+.color-dot.active {
+  box-shadow:
+    0 0 0 2px #ffffff,
+    0 0 0 3px #1d1d1f;
+}
+
+
+/* =========================================================
+   CATEGORY
+========================================================= */
+
+.card-category-label {
+  margin-bottom: 4px;
+
+  color: #6e6e73;
+
+  font-size: 12px;
+  font-weight: 500;
+}
+
+
+/* =========================================================
+   TITLE
+========================================================= */
+
+.card-title-link {
+  color: inherit;
+
+  text-decoration: none;
+}
+
+.card-title {
+  margin: 0;
+
+  color: #1d1d1f;
+
+  font-size: 18px;
+  font-weight: 700;
+
+  line-height: 1.2;
+
+  letter-spacing: -0.015em;
+}
+
+
+/* =========================================================
+   TAGLINE
+========================================================= */
+
+.card-tagline {
+  display: -webkit-box;
+
+  margin: 7px 0 0;
+
+  min-height: 38px;
+
+  overflow: hidden;
+
+  color: #6e6e73;
+
+  font-size: 13px;
+  line-height: 1.45;
+
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+
+/* =========================================================
+   FOOTER
+========================================================= */
+
+.card-footer {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+
+  gap: 10px;
+
+  margin-top: auto;
+  padding-top: 15px;
+}
+
+
+/* Price */
+
+.card-price-group {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+
+  gap: 4px;
+}
+
+.card-price {
+  color: #1d1d1f;
+
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.card-monthly {
+  color: #6e6e73;
+
+  font-size: 12px;
+}
+
+
+/* Buy button */
+
+.card-view-details-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  gap: 5px;
+
+  padding: 7px 11px;
+
+  border-radius: 999px;
+
+  background: #1c1c1f;
+
+  color: #ebebf5;
+
+  font-size: 16px;
+  font-weight: 600;
+
+  text-decoration: none;
+
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+.card-view-details-btn:hover {
+  background: #313030;
+
+  transform: translateY(-1px);
+}
+
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 900px) {
+
+  .card-media-wrapper {
+    height: 230px;
+  }
+
+  .card-image {
+    max-width: 200px;
+    max-height: 195px;
+  }
+
+  .card-body {
+    min-height: 225px;
+
+    padding: 15px;
+  }
+
+  .card-title {
+    font-size: 17px;
+  }
+
+  .card-quick-add-btn {
+    opacity: 1;
+
+    transform: translate(-50%, 0);
+
+    bottom: 10px;
+  }
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 600px) {
+
+  .apple-product-card {
+    border-radius: 14px;
+  }
+
+  .card-media-wrapper {
+    height: 190px;
+  }
+
+  .card-image-frame {
+    padding: 12px;
+  }
+
+  .card-image {
+    max-width: 170px;
+    max-height: 165px;
+  }
+
+  .card-body {
+    min-height: 205px;
+
+    padding: 13px 13px 14px;
+  }
+
+  .color-dot {
+    width: 12px;
+    height: 12px;
+  }
+
+  .card-category-label {
+    font-size: 11px;
+  }
+
+  .card-title {
+    font-size: 15px;
+  }
+
+  .card-tagline {
+    font-size: 11px;
+    line-height: 1.4;
+
+    min-height: 31px;
+  }
+
+  .card-footer {
+    gap: 6px;
+
+    padding-top: 11px;
+  }
+
+  .card-price {
+    font-size: 13px;
+  }
+
+  .card-monthly {
+    font-size: 10px;
+  }
+
+  .card-view-details-btn {
+    padding: 6px 9px;
+
+    font-size: 11px;
+  }
+
+  .card-quick-add-btn {
+    min-width: 96px;
+
+    padding: 8px 11px;
+
+    font-size: 11px;
+  }
+}
+
+
+/* =========================================================
+   VERY SMALL PHONES
+========================================================= */
+
+@media (max-width: 400px) {
+
+  .card-media-wrapper {
+    height: 175px;
+  }
+
+  .card-image {
+    max-width: 155px;
+    max-height: 150px;
+  }
+
+  .card-body {
+    min-height: 195px;
+
+    padding: 11px;
+  }
+
+  .card-title {
+    font-size: 14px;
+  }
+
+  .card-tagline {
+    font-size: 10px;
+  }
+
+  .card-price {
+    font-size: 12px;
+  }
+
+  .card-view-details-btn {
+    padding: 5px 7px;
+  }
+
+  .card-view-details-btn span {
+    display: none;
+  }
+}
