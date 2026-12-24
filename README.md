@@ -2,6 +2,12 @@
 <img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
 </div>
 
+## Project Details 
+- Students: Prabhsharan Singh
+- Registration No: 72413982
+- Course: Bca AI & DS
+- University: CT University
+
 # Run and deploy your AI Studio app
 
 This contains everything you need to run your app locally.
